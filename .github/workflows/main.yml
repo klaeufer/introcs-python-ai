@@ -1,6 +1,7 @@
 name: GitHub Pages and Release PDF
 
 on:
+  pull_request:
   push:
     branches:
       - main
@@ -15,55 +16,44 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-          cache: 'pip'
+          fetch-depth: 0
 
-      - name: Install dependencies
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install publishing tools
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install -r ./requirements.txt
+          npm install --global mystmd@1.15.0
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core pandoc poppler-utils
+          bin="$RUNNER_TEMP/typst"
+          mkdir -p "$bin"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/typst/typst/releases/download/v0.14.2/typst-x86_64-unknown-linux-musl.tar.xz | tar -xJ -C "$bin" --strip-components=1
+          echo "$bin" >> "$GITHUB_PATH"
 
       - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
 
-      - name: Generate HTML using Sphinx
-        run: |
-          make html
-
-      - name: Generate LaTeX using Sphinx
-        run: |
-          make latex
-
-      - name: Generate EPUB using Sphinx
-        run: |
-          make epub
-
-      - name: Build PDF via TeXLive
-        uses: xu-cheng/texlive-action/full@v1
-        with:
-          run: |
-            apk add make
-            make -C build/latex
-
-      - name: Set CNAME for custom domain
-        run: echo "introcs-python.cs.luc.edu" > build/html/CNAME
+      - name: Build and verify HTML, PDF, and EPUB
+        run: make all epub
 
       - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./build/html
+          path: ./_build/html
 
       - name: Publish PDF and EPUB to GitHub Releases
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            build/latex/introcs-python.pdf
-            build/epub/introcs-python.epub
+            _build/typst/introcs-python.pdf
+            _build/epub/introcs-python.epub
 
   deploy:
     if: github.ref == 'refs/heads/main'

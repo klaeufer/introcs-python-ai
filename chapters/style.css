@@ -1,0 +1,14 @@
+/* Display logo emblem in left TOC sidebar above book title */
+@media (min-width: 1024px) {
+  nav[aria-label="Table of Contents"]::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 12rem;
+    margin: 0.1rem auto 0.1rem auto;
+    background-image: url("/_public/logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left;
+  }
+}

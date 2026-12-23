@@ -1,0 +1,212 @@
+version: 1
+
+project:
+  title: Introduction to Computer Science in Python
+  subtitle: Principles and Practice
+  authors:
+    - name: Loyola University Chicago Computer Science Department
+    - name: George K. Thiruvathukal (editor)
+  toc:
+    - file: chapters/index.md
+    - file: chapters/context/context.md
+      children:
+        - file: chapters/context/motivation.md
+        - file: chapters/context/intro.md
+        - file: chapters/context/computerscience.md
+        - file: chapters/context/reviewcontext.md
+    - file: chapters/computing_history/overview.md
+    - file: chapters/hardware/overview.md
+    - file: chapters/terminal/terminal.md
+      children:
+        - file: chapters/terminal/overview.md
+        - file: chapters/terminal/python-setup.md
+    - file: chapters/data/data.md
+      children:
+        - file: chapters/data/sampleprogram.md
+        - file: chapters/data/lab-edit-compile-run.md
+        - file: chapters/data/arithmetic.md
+        - file: chapters/data/variables.md
+        - file: chapters/data/typography.md
+        - file: chapters/data/strings1.md
+        - file: chapters/data/print1.md
+        - file: chapters/data/programstructure.md
+        - file: chapters/data/io.md
+        - file: chapters/data/strings2.md
+        - file: chapters/data/fstrings.md
+        - file: chapters/data/types-and-conversions.md
+        - file: chapters/data/learning-to-problem-solve.md
+        - file: chapters/data/lab-division-sentences.md
+        - file: chapters/data/reviewdataop.md
+    - file: chapters/functions/functions.md
+      children:
+        - file: chapters/functions/firstfunc.md
+        - file: chapters/functions/multfunc.md
+        - file: chapters/functions/funcparam.md
+        - file: chapters/functions/funcparam2.md
+        - file: chapters/functions/funcreturn.md
+        - file: chapters/functions/typehints.md
+        - file: chapters/functions/writerconsumer.md
+        - file: chapters/functions/localscope.md
+        - file: chapters/functions/librarymodule.md
+        - file: chapters/functions/reviewfunc.md
+    - file: chapters/modules/overview.md
+    - file: chapters/basicstringops/basicstringops.md
+      children:
+        - file: chapters/basicstringops/stringindexing.md
+        - file: chapters/basicstringops/stringmethods.md
+        - file: chapters/basicstringops/problem-solving-replace.md
+        - file: chapters/basicstringops/lab-string-ops.md
+        - file: chapters/basicstringops/reviewstring.md
+    - file: chapters/decisions/decisions.md
+      children:
+        - file: chapters/decisions/conditions.md
+        - file: chapters/decisions/comparisonops.md
+        - file: chapters/decisions/compoundconditions.md
+        - file: chapters/decisions/ifstatements.md
+        - file: chapters/decisions/ifelifelse.md
+        - file: chapters/decisions/ifnested.md
+        - file: chapters/decisions/ifpitfalls.md
+        - file: chapters/decisions/reviewdecisions.md
+    - file: chapters/user_input/overview.md
+    - file: chapters/while/while.md
+      children:
+        - file: chapters/while/whilestatements.md
+        - file: chapters/while/userinput.md
+        - file: chapters/while/whileinteractive.md
+        - file: chapters/while/while-with-sequence.md
+        - file: chapters/while/whileexamples.md
+        - file: chapters/while/gcdexamples.md
+        - file: chapters/while/lab-number-game.md
+        - file: chapters/while/reviewwhile.md
+    - file: chapters/for/for.md
+      children:
+        - file: chapters/for/forstatements.md
+        - file: chapters/for/ranges.md
+        - file: chapters/for/forexamples.md
+        - file: chapters/for/listcomprehensions.md
+        - file: chapters/for/lab-nested-loops.md
+        - file: chapters/for/reviewfor.md
+    - file: chapters/files/files.md
+      children:
+        - file: chapters/files/paths.md
+        - file: chapters/files/fileread.md
+        - file: chapters/files/filewrite.md
+        - file: chapters/files/pathlib.md
+        - file: chapters/files/reviewfiles.md
+    - file: chapters/error_handling/overview.md
+    - file: chapters/lists/lists.md
+      children:
+        - file: chapters/lists/listsyntax.md
+        - file: chapters/lists/listmethods.md
+        - file: chapters/lists/searching.md
+        - file: chapters/lists/sorting.md
+        - file: chapters/lists/lab-lists.md
+        - file: chapters/lists/reviewlists.md
+    - file: chapters/linear_algebra/linear_algebra.md
+      children:
+        - file: chapters/linear_algebra/overview.md
+        - file: chapters/linear_algebra/vectors.md
+        - file: chapters/linear_algebra/matrices.md
+        - file: chapters/linear_algebra/applications.md
+    - file: chapters/tuples/tuples.md
+      children:
+        - file: chapters/tuples/tuplesyntax.md
+        - file: chapters/tuples/tupleexamples.md
+        - file: chapters/tuples/tupleunpacking.md
+        - file: chapters/tuples/reviewtuples.md
+    - file: chapters/dictionaries/dictionaries.md
+      children:
+        - file: chapters/dictionaries/dictionarysyntax.md
+        - file: chapters/dictionaries/dictionaryexamples.md
+        - file: chapters/dictionaries/dictionaryefficiency.md
+        - file: chapters/dictionaries/lab-filedata.md
+        - file: chapters/dictionaries/reviewdictionaries.md
+    - file: chapters/lists_of_dicts/overview.md
+    - file: chapters/dict_algorithms/overview.md
+    - file: chapters/internet_data/internet_data.md
+      children:
+        - file: chapters/internet_data/overview.md
+        - file: chapters/internet_data/graffiti.md
+    - file: chapters/data_analysis/data_analysis.md
+      children:
+        - file: chapters/data_analysis/overview.md
+    - file: chapters/simulation/overview.md
+    - file: chapters/classes/classes.md
+      children:
+        - file: chapters/classes/a-first-class.md
+        - file: chapters/classes/classexamples.md
+        - file: chapters/classes/planning-classes.md
+        - file: chapters/classes/dataclasses.md
+        - file: chapters/classes/rational.md
+        - file: chapters/classes/reviewclasses.md
+    - file: chapters/testing/testing.md
+      children:
+        - file: chapters/testing/pytest-intro.md
+        - file: chapters/testing/writing-tests.md
+        - file: chapters/testing/reviewtesting.md
+    - file: chapters/recursion/recursion.md
+      children:
+        - file: chapters/recursion/recursionintro.md
+        - file: chapters/recursion/recursionexamples.md
+        - file: chapters/recursion/recursionfs.md
+        - file: chapters/recursion/recursiondparser.md
+        - file: chapters/recursion/reviewrecursion.md
+    - file: chapters/functional/functional.md
+      children:
+        - file: chapters/functional/overview.md
+        - file: chapters/functional/paradigms_languages.md
+        - file: chapters/functional/higher_order.md
+        - file: chapters/functional/closures.md
+        - file: chapters/functional/immutability.md
+        - file: chapters/functional/numerical.md
+        - file: chapters/functional/correctness.md
+        - file: chapters/functional/reviewfunctional.md
+        - file: chapters/functional/lab-functional.md
+    - file: chapters/datastructures/datastructures.md
+      children:
+        - file: chapters/datastructures/stacksqueues.md
+        - file: chapters/datastructures/linkedlists.md
+        - file: chapters/datastructures/reviewdatastructures.md
+    - file: chapters/ui/overview.md
+    - file: chapters/case_studies/case_studies.md
+      children:
+        - file: chapters/case_studies/monte_carlo.md
+        - file: chapters/case_studies/graffiti_311.md
+    - file: chapters/curriculum_alignment/overview.md
+    - file: chapters/appendix/appendix.md
+      children:
+        - file: chapters/appendix/lesson_plan.md
+        - file: chapters/appendix/contributors.md
+        - file: chapters/appendix/contributing.md
+        - file: chapters/appendix/acknowledgments.md
+        - file: chapters/appendix/cmdline.md
+        - file: chapters/appendix/precedence.md
+        - file: chapters/appendix/homework-gradecalculation.md
+        - file: chapters/appendix/lab-versioncontrol.md
+    - file: chapters/genindex.md
+  numbering:
+    title: true
+  plugins:
+    - version.mjs
+  github: https://github.com/LoyolaChicagoBooks/introcs-python-ai
+  exports:
+    - format: typst
+      template: ./templates/typst
+      output: _build/typst/introcs-python.typ
+      show_pagenumber: true
+      papersize: us-letter
+      # Side margins are percentages of page width (1.275 inches each on Letter).
+      margin_left: 15
+      margin_right: 15
+      # Vertical margins are in centimeters; leave extra room for page numbers.
+      margin_top: 2.5
+      margin_bottom: 3
+      # In em; verified with the wider margins and all three code fonts.
+      linespacing: 0.62
+
+site:
+  template: book-theme
+  options:
+    folders: true
+    style: ./chapters/style.css
+    logo_text: Intro CS in Python
